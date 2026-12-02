@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="从铆钉穿过铝板和接触钢板的两个阶段，理解摩擦塞铆复合点焊的恒力控制。">
+  <title>同一颗铆钉，为什么需要两段压力控制？ | 张宝生</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="mast wrap"><a class="wordmark" href="index.html" lang="en">Baosheng Zhang</a><nav aria-label="主导航"><a href="index.html#notes">返回研究笔记</a></nav></header>
+  <main class="reading">
+    <p class="field">研究笔记</p>
+    <h1>同一颗铆钉，为什么需要两段压力控制？</h1>
+    <p class="lead">给铆钉设定一个恒定的轴向力，实测曲线却可能先高出目标，随后又落到目标以下。要理解这两次偏离，得先看铆钉当时接触的是哪一层材料。</p>
+    <h2>穿过铝板时，力容易冲过目标</h2>
+    <p>旋转的铆钉刚压入铝板时，材料对压入的阻力较大。随着摩擦做功，局部材料逐渐软化。常规反馈控制根据已经出现的偏差调节进给，在阻力快速变化时，调节可能赶不上力的上升。论文用累积机械功表征热软化的变化，把模型预测提前用于控制，从而抑制这一阶段的超调。</p>
+    <h2>接触钢板后，力又可能低于目标</h2>
+    <p>当铆钉穿过铝板、开始与钢板摩擦时，接触条件随之改变。研究在第二阶段使用神经网络在线调整 PID 参数，使控制器跟随界面状态的变化。在 8 kN 目标力下，与传统 PID 控制相比，第二阶段的欠调量减少了 76.25%。这个数值描述的是力低于目标的幅度。</p>
+    <p>读这类曲线时，可以先定位钉尖接近铝钢界面的位置，再分别查看前段的最高点和后段的最低点。即使两条曲线的平均力接近，这两个位置也可能显示出不同的过程响应。</p>
+    <p class="source">论文原文见 <a href="https://doi.org/10.1016/j.cirpj.2026.06.008" lang="en">CIRP Journal of Manufacturing Science and Technology</a>（2026）。</p>
+  </main>
+</body>
+</html>
