@@ -1,0 +1,19 @@
+{
+  "name": "张宝生的学术主页",
+  "short_name": "张宝生",
+  "description": "钢与铝合金的固相连接、摩擦塞铆复合点焊装备与过程控制",
+  "start_url": "../index.html",
+  "lang": "zh-CN",
+  "icons": [
+    {
+      "src": "favicon-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "favicon-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
